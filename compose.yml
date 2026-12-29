@@ -1,0 +1,21 @@
+services:
+  dev:
+    build: ./.devcontainer
+    volumes:
+      - ../:/workspace:cached
+      - oc-data:/home/vscode/.local/share/opencode
+    command: sleep infinity
+
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: nextcloud
+      MARIADB_USER: nextcloud
+      MARIADB_PASSWORD: nextcloud
+    volumes:
+      - db-data:/var/lib/mysql
+
+volumes:
+  db-data:
+  oc-data:
